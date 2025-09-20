@@ -1,4 +1,4 @@
-Install node on your system.
+Install nodeJS on your system.
 
 After cloning the repo, navigate to the directory and run "npm install", it will install all the dependencies.
 
