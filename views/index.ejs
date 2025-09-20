@@ -8,13 +8,12 @@
     </head>
 
     <body>
-
         <header id="Header">
             <div class="container">
                 <nav class="topnav" role="navigation">
                     <div class="level topnav">
                         <div class="level-left">
-                            <a href="/">
+                            <a href="https://www.nitt.edu">
                                 <img src="/photos/nitt.png" alt="Logo" class="logo">
                             </a>
                         </div>
@@ -23,6 +22,7 @@
             </div>
         </header>
 
+        <% /*
         <div class="navbar">
             <div class="nav-left">
                 <a href="/"><strong>E-Library</strong></a>
@@ -32,10 +32,10 @@
                 <div class="dropdown-content" id="profile-menu">
                 </div>
             </div>
-        </div>
+        </div> */ %>
 
         <div class="header">
-            <h1>E-Library</h1>
+            <h1><a href="/">E-Library</a></h1>
             <p>Online library for students to access textbooks and learning material</p>
             
             <form action="/" method="GET" class="search-bar">
@@ -46,17 +46,28 @@
             </form>
         </div>
 
+
         <div class="book-section">
             <h2>Available Books</h2>
             <div id="book-grid" class="book-grid">
                 <% if (bookData.length > 0) { %>
                     <% bookData.forEach(book => { %>
-                        <a href="/books/<%= book._id %>" div class="book-card">
-                            <h3>
-                                <p class="book-title-link"><%= book.Title %></p>
-                            </h3>
-                            <p class="book-author">Author : <%= book.Author %></p>
-                            <p class="book-publisher">Publisher : <%= book.Publisher %></p>
+                        <a href="/books/<%= book._id %>" class="book-card-link">
+                            <% if (book.hasCover) { %>
+                                <img src="<%= book.coverUrl %>" alt="<%= book.Title %> Cover" class="book-cover">
+                            <% } else { %>
+                                <div class="book-placeholder-cover">
+                                    <h4 class="placeholder-title"><%= book.Title %></h4>
+                                    <p class="placeholder-author"><%= book.Author %></p>
+                                </div>
+                            <% } %> 
+                            <div class="book-content">
+                                <h3>
+                                    <p class="book-title"><%= book.Title %></p>
+                                </h3>
+                                <p class="book-author">Author: <%= book.Author %></p>
+                                <p class="book-publisher">Publisher: <%= book.Publisher %></p>
+                            </div>
                         </a>
                     <% }); %>
                 <% } else { %>
